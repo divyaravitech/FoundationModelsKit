@@ -38,7 +38,7 @@ Within `.medium` and `.low`, short simple prompts stay on-device anyway — no r
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/divyaravitech/FoundationModelsKit.git", from: "1.0.0")
+    .package(url: "https://github.com/divyaravitech/FoundationModelsKit.git", from: "2.0.1")
 ]
 ```
 

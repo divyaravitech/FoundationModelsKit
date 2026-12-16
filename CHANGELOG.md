@@ -5,19 +5,14 @@ All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.0]
-
-### Changed — breaking
-- `sendMessage(request:)` is now `respond(to:)`, and `streamMessage(request:)`
-  is `streamResponse(to:)`, matching Apple's own `LanguageModelSession` naming
-  and dropping the redundant "Message"/"request:" pairing.
-  `SDKIntegration.sendMessage(_:)` follows as `respond(to:)`.
-
-  **Callers** keep compiling: the old names remain as deprecated extension
-  methods that forward to the new ones, with `renamed:` so Xcode offers the fix.
-  **Conformers** must rename their method — the protocol requirement changed.
-
 ## [Unreleased]
+
+## [2.0.1] - 2026-12-16
+
+### Fixed
+- The README install snippet pinned `from: "1.0.0"`, which resolves to 1.x,
+  where `respond(to:)` and `streamResponse(to:)` do not exist yet. It now pins
+  `from: "2.0.1"`, so the examples compile as written.
 
 ### Added
 - Network-layer tests for all three HTTP backends, via a `URLProtocol` stub.
@@ -38,6 +33,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   shared: transient-status classification and SSE line parsing. The parser now
   tolerates `data:` without a space, trailing whitespace, and comment lines.
 
+## [2.0.0] - 2026-10-09
+
+### Changed — breaking
+- `sendMessage(request:)` is now `respond(to:)`, and `streamMessage(request:)`
+  is `streamResponse(to:)`, matching Apple's own `LanguageModelSession` naming
+  and dropping the redundant "Message"/"request:" pairing.
+  `SDKIntegration.sendMessage(_:)` follows as `respond(to:)`.
+
+  **Callers** keep compiling: the old names remain as deprecated extension
+  methods that forward to the new ones, with `renamed:` so Xcode offers the fix.
+  **Conformers** must rename their method — the protocol requirement changed.
 
 ### Added
 - On-device tool calling. A `ModelTool`'s JSON Schema is converted to Apple's
@@ -70,8 +76,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   did before, so rate limits failed outright.
 - `JSONValue` parsed integer `1` as `true`, because `NSNumber` bridges to `Bool`.
 
-
-## [1.0.0]
+## [1.0.0] - 2026-08-18
 
 First public release.
 
@@ -142,5 +147,7 @@ First public release.
   current draft would route to.
 - `Examples/ChatDemo` — CLI walkthrough of all six feature areas.
 
-[Unreleased]: https://github.com/divyaravitech/FoundationModelsKit/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/divyaravitech/FoundationModelsKit/compare/2.0.1...HEAD
+[2.0.1]: https://github.com/divyaravitech/FoundationModelsKit/compare/2.0.0...2.0.1
+[2.0.0]: https://github.com/divyaravitech/FoundationModelsKit/compare/1.0.0...2.0.0
 [1.0.0]: https://github.com/divyaravitech/FoundationModelsKit/releases/tag/1.0.0
